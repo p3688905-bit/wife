@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>陳思珍的哀樂中年 - 張愛玲《太太萬歲》文獻研讀</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'shanghai-red': '#8b2635',
+                        'shanghai-gold': '#d4af37',
+                        'paper-bg': '#fdfbf7',
+                        'paper-dark': '#f0ead6',
+                        'ink-dark': '#2c3e50',
+                        'ink-light': '#4a5568',
+                        'ink-lightest': '#718096'
+                    },
+                    fontFamily: {
+                        'serif': ['"Noto Serif TC"', 'PMingLiU', 'serif'],
+                        'sans': ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        /* 頁籤切換動畫 */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 隱藏捲軸但可滾動 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 引言區塊 */
+        .quote-block {
+            position: relative;
+            padding-left: 2rem;
+            border-left: 4px solid #d4af37;
+            background: linear-gradient(to right, rgba(212, 175, 55, 0.1), transparent);
+            padding: 1.5rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+            margin: 1.5rem 0;
+        }
+        .quote-block::before {
+            content: "“";
+            position: absolute;
+            top: -0.5rem;
+            left: 0.5rem;
+            font-size: 4rem;
+            color: rgba(212, 175, 55, 0.4);
+            font-family: serif;
+            line-height: 1;
+        }
+
+        /* 卡片特效 */
+        .character-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .character-card:hover { transform: translateY(-4px); box-shadow: 0 12px 20px -8px rgba(139, 38, 53, 0.15); }
+
+        /* 測驗選項樣式 */
+        .quiz-option { transition: all 0.2s ease; }
+        .quiz-option:hover { background-color: #f3f4f6; border-color: #8b2635; }
+        .quiz-option.selected { background-color: #fdf2f2; border-color: #8b2635; box-shadow: inset 0 0 0 1px #8b2635; }
+        .quiz-option.correct { background-color: #def7ec; border-color: #31c48d; color: #03543f; }
+        .quiz-option.incorrect { background-color: #fdf2f2; border-color: #f05252; color: #9b1c1c; }
+
+        /* Toast 提示框 */
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #4a5568;
+            color: #fff;
+            text-align: center;
+            border-radius: 8px;
+            padding: 12px 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            font-size: 14px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            opacity: 0;
+            transition: opacity 0.3s, bottom 0.3s, visibility 0.3s;
+        }
+        #toast.show { visibility: visible; opacity: 1; bottom: 50px; }
+    </style>
+</head>
+<body class="font-sans text-ink-dark antialiased min-h-screen flex flex-col">
+
+    <!-- Header 頂部導覽列 -->
+    <header class="bg-white border-b-4 border-shanghai-red shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-shanghai-red text-white flex items-center justify-center rounded shadow-sm font-serif text-2xl font-bold">
+                        張
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl font-bold font-serif text-ink-dark tracking-wide">陳思珍的哀樂中年</h1>
+                        <p class="text-xs md:text-sm text-ink-light mt-1">張愛玲《太太萬歲》中的女性與婚姻反思 ｜ 原著：周緯宸</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Tabs 頁籤導覽列 -->
+        <div class="bg-gray-50 border-t border-gray-200 overflow-x-auto no-scrollbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <nav class="flex space-x-2 md:space-x-8" aria-label="Tabs" id="nav-tabs">
+                    <button onclick="switchTab('intro')" class="tab-btn border-shanghai-red text-shanghai-red border-b-2 py-4 px-3 text-sm md:text-base font-bold whitespace-nowrap focus:outline-none transition-colors" data-target="intro">
+                        壹、論文導論
+                    </button>
+                    <button onclick="switchTab('themes')" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 border-b-2 py-4 px-3 text-sm md:text-base font-bold whitespace-nowrap focus:outline-none transition-colors" data-target="themes">
+                        貳、深度研讀
+                    </button>
+                    <button onclick="switchTab('quiz')" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 border-b-2 py-4 px-3 text-sm md:text-base font-bold whitespace-nowrap focus:outline-none transition-colors" data-target="quiz">
+                        參、知識檢測
+                    </button>
+                    <button onclick="switchTab('reflection')" class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 border-b-2 py-4 px-3 text-sm md:text-base font-bold whitespace-nowrap focus:outline-none transition-colors" data-target="reflection">
+                        肆、延伸反思
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content 主內容區 -->
+    <main class="flex-grow w-full">
+        
+        <!-- 模組一：論文導論 (Intro) -->
+        <section id="intro" class="tab-content active max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col md:flex-row border border-gray-100">
+                <div class="md:w-5/12 bg-shanghai-red p-8 md:p-12 text-white flex flex-col justify-center relative overflow-hidden">
+                    <div class="absolute -right-16 -bottom-16 opacity-10 font-serif font-bold" style="font-size: 16rem; line-height: 1;">太</div>
+                    <div class="inline-block px-3 py-1 bg-white/20 text-white rounded-full text-xs font-bold mb-6 w-max backdrop-blur-sm">
+                        輔大中研所學刊 第四十七期 (2024.05)
+                    </div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 leading-tight relative z-10 text-shanghai-gold drop-shadow-md">
+                        陳思珍的<br><span class="text-white">哀樂中年</span>
+                    </h2>
+                    <p class="text-white/90 font-serif mb-6 text-lg border-l-4 border-shanghai-gold pl-4 relative z-10 leading-relaxed">
+                        一部帶有浪漫色彩的嚴肅喜劇，一個注定被遺忘的普通人太太。
+                    </p>
+                    <p class="text-sm leading-relaxed relative z-10 font-light text-white/80">
+                        1947年12月，由桑弧執導、張愛玲編劇的電影《太太萬歲》於上海上映。本研究藉由張愛玲事後撰寫的〈《太太萬歲》題記〉，一窺當時上海普通女性在婚姻中的妥協、掙扎與哀愁。
+                    </p>
+                </div>
+                <div class="md:w-7/12 p-8 md:p-12 bg-paper-bg">
+                    <h3 class="text-2xl font-serif font-bold text-ink-dark mb-6 flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-full bg-ink-dark text-white flex items-center justify-center text-sm">敘</span>
+                        研究背景與文獻回顧
+                    </h3>
+                    <div class="space-y-5 text-ink-light leading-relaxed">
+                        <p>
+                            傳統中國文史傳脈絡中，鮮少關注「普通人太太」的生活細節，她們失去發聲權，時常被忽略並遺忘。張愛玲筆下的陳思珍，正是這樣一位沒有偉大光環的女性。
+                        </p>
+                        <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                            <h4 class="font-bold text-shanghai-red mb-2 text-sm">學界前行研究基礎：</h4>
+                            <ul class="list-disc pl-5 space-y-2 text-sm">
+                                <li><strong>焦雄屏：</strong>探討好萊塢神經喜劇對張愛玲的影響，以及隱含對封建男權瓦解的支持。</li>
+                                <li><strong>李歐梵：</strong>分析張愛玲如何融合中國古典通俗小說技巧，將「家庭」作為創作核心。</li>
+                                <li><strong>蘇偉貞：</strong>探討藉由「平庸人物」反映社會文化問題，反抗父權體制。</li>
+                                <li><strong>余韻柔：</strong>切入陳思珍在家庭中的壓抑與「說謊」的經濟因素。</li>
+                            </ul>
+                        </div>
+                        <p class="mt-4 border-l-4 border-ink-dark pl-4 font-medium text-ink-dark">
+                            <strong>本研究突破點：</strong><br>
+                            本文進一步從張愛玲執筆的特殊性出發，深入剖析「中年人氣質的養成」、「別針象徵的價值觀差異」、「劇中角色群像」，以及為何陳思珍選擇「不依照時代典範出走」的深層心理機制。
+                        </p>
+                    </div>
+                    <div class="mt-8 text-right">
+                        <button onclick="switchTab('themes')" class="inline-flex items-center gap-2 px-6 py-3 bg-shanghai-red text-white rounded-lg shadow-md hover:bg-shanghai-red/90 transition-all font-bold">
+                            進入文獻研讀 
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模組二：深度研讀 (Themes / Read) -->
+        <section id="themes" class="tab-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- 側邊導覽列 (Sidebar TOC) -->
+                <aside class="lg:w-1/4 shrink-0">
+                    <div class="sticky top-28 bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="font-serif font-bold text-lg mb-4 text-ink-dark border-b pb-2">章節目錄</h3>
+                        <nav class="space-y-1" id="toc-nav">
+                            <a href="#section-plot" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-medium">劇情大綱：太太萬歲</a>
+                            <a href="#section-1" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-medium">一、「中年人」氣質的出處</a>
+                            <a href="#section-2" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-medium">二、悲歡的日常生活與別針</a>
+                            <a href="#section-3" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-medium">三、平凡、瑣碎與非時代典範</a>
+                            <a href="#section-4" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-bold text-shanghai-red">四、平凡眾生相：角色解析</a>
+                            <a href="#section-5" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-medium">五、為何留下？出走與妥協</a>
+                            <a href="#section-6" class="block py-2 px-3 text-sm text-ink-light hover:bg-paper-dark hover:text-shanghai-red rounded transition-colors font-medium">六、反思總結：女性婚姻的哀樂</a>
+                        </nav>
+                        <div class="mt-6 pt-4 border-t border-gray-100">
+                            <button onclick="switchTab('quiz')" class="w-full py-2 bg-gray-100 text-ink-dark text-sm rounded font-bold hover:bg-gray-200 transition-colors">
+                                讀完後前往測驗
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- 文章內容區 -->
+                <div class="lg:w-3/4 space-y-12">
+                    
+                    <!-- Plot Summary Section -->
+                    <article id="section-plot" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border-t-4 border-shanghai-gold">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-shanghai-gold opacity-50">📖</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">劇情大綱：太太萬歲</h2>
+                        </div>
+                        <p class="text-ink-dark mb-8 leading-relaxed">
+                            這部由張愛玲編劇的《太太萬歲》，劇情圍繞著平凡太太陳思珍如何以「謊言」與「克己」周旋於婆家、娘家與丈夫之間，最終在婚姻的幻滅與現實中選擇留下的故事。以下是劇情的詳細大綱：
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- Act 1 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-xl text-shanghai-red mb-3 font-serif border-b border-gray-200 pb-2">第一幕：處處委屈的「盡責太太」</h3>
+                                <p class="text-sm text-ink-dark leading-relaxed mb-3">故事開始於唐家老太太的壽辰。陳思珍展現了身為媳婦的圓滑，她先是編造謊言掩護打破碗的傭人張媽，避免婆婆生氣。接著，為了幫助丈夫唐志遠籌措創業資金，她回娘家對父親陳老爺撒謊，稱婆婆擁有保險箱鑰匙與一百八十條金條作為擔保，順利騙得父親投資志遠開辦企業公司。</p>
+                                <p class="text-sm text-ink-dark leading-relaxed">當志遠準備前往香港發展時，思珍為了不讓婆婆擔心，與志遠合謀撒謊說是坐船而非坐飛機。沒想到報紙傳出船隻失事的消息，婆婆驚嚇昏厥，思珍只好坦承志遠其實是坐飛機，並以電報確認平安，這才平息風波。</p>
+                            </div>
+
+                            <!-- Act 2 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-xl text-shanghai-red mb-3 font-serif border-b border-gray-200 pb-2">第二幕：成功的丈夫與背叛的開端</h3>
+                                <p class="text-sm text-ink-dark leading-relaxed mb-3">志遠在岳父的資助下公司順利開張，並買了思珍渴望已久的無線電作為補償。然而，志遠在朋友介紹下認識了交際花施咪咪，被她的甜言蜜語所迷惑。他將原本預計送給思珍的別針轉送給了施咪咪，卻對思珍撒謊說別針已經賣掉了。</p>
+                                <p class="text-sm text-ink-dark leading-relaxed">這段婚外情很快露餡，施咪咪故意將口紅印手帕留在志遠口袋，被思珍發現。思珍的妹妹志琴與弟弟思瑞也發現了志遠的出軌行為。陳老爺得知後前往施咪咪住處想教訓女婿，卻反而被另一名交際花玲玲吸引，陷入尷尬的窘境。</p>
+                            </div>
+
+                            <!-- Act 3 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-xl text-shanghai-red mb-3 font-serif border-b border-gray-200 pb-2">第三幕：婚姻的崩塌與「不快樂的團圓」</h3>
+                                <p class="text-sm text-ink-dark leading-relaxed mb-3">危機接踵而至，志遠公司的副經理捲款潛逃，公司面臨垮台。與此同時，施咪咪的「哥哥」（實為其真丈夫）找上門來，謊稱咪咪懷孕，向唐家勒索一筆鉅款。在志遠無力招架時，思珍再度出面解決問題，她以「接咪咪回唐家同住」為由，恐嚇要變賣房子全家搬入咪咪的小公寓，嚇得施咪咪夫妻自揭騙局並落荒而逃。</p>
+                                <p class="text-sm text-ink-dark leading-relaxed">雖然解決了外遇危機，但思珍對這段充斥謊言的關係感到萬分疲憊，向志遠提出離婚。志遠心生愧疚，為了換回那枚象徵承諾的別針，他在與施咪咪爭執中被抓傷了臉，最後用自己的手錶跟施咪咪的丈夫換回別針。</p>
+                            </div>
+
+                            <!-- Conclusion -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200">
+                                <h3 class="font-bold text-xl text-shanghai-red mb-3 font-serif border-b border-gray-200 pb-2">結局：浮世的荒誕與妥協</h3>
+                                <p class="text-sm text-ink-dark leading-relaxed">思珍看到丈夫臉上的傷痕與討回的別針，心生憐憫。隨後在餐廳中，他們無意間聽到施咪咪正對著另一位客人重複著當初迷惑志遠的同一套「悲慘身世」說詞。思珍在辛酸與荒誕中意識到生活的真相，最終放棄了離婚的念頭，決定留在這段千瘡百孔的婚姻中，繼續經營那份「哀樂中年」的平凡生活。</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Section 1 -->
+                    <article id="section-1" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-shanghai-gold opacity-50">01</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">「中年人」氣質的出處</h2>
+                        </div>
+                        
+                        <div class="quote-block text-ink-dark text-lg font-serif">
+                            「中國女人向來是一結婚立刻由少女變為中年人，跳掉了少婦這一階段。陳思珍就已經有中年人的氣質了。」<br>
+                            <span class="text-sm text-ink-light block mt-2 text-right">—— 張愛玲〈《太太萬歲》題記〉</span>
+                        </div>
+
+                        <div class="space-y-6 text-ink-dark leading-relaxed">
+                            <p>步入婚姻的女性自「未婚」到「已婚」，其人生階段應當循著「少女」到「少婦」，再到「中年人」。但在《太太萬歲》中，張愛玲藉由不同世代的女性，描繪了這段被壓縮、染上俗氣的過程。</p>
+                            <p>陳思珍為了顧全大局，必須「煞費苦心」地委屈自己。她用謊言斡旋於打破碗的傭人與婆婆之間，還需回娘家騙父親借錢。每日的家庭問題與經濟壓力（如通膨下的生活開銷），迫使她迅速成為沾染俗氣的「中年人」。</p>
+
+                            <div class="bg-gray-50 p-6 rounded-lg border-l-4 border-ink-dark mt-6">
+                                <h4 class="font-bold font-serif mb-2 text-ink-dark">📚 跨文本參照：《紅樓夢》與《紅玫瑰與白玫瑰》</h4>
+                                <p class="text-sm text-ink-light mb-2">
+                                    這種類似氣質的轉變，呼應了張愛玲小說〈紅玫瑰與白玫瑰〉中對嬌蕊的形容：「因為是中年的女人，那艷麗便顯得是<strong>俗艷</strong>」。
+                                </p>
+                                <p class="text-sm text-ink-light">
+                                    也深受《紅樓夢》賈寶玉名言的影響：「女孩兒未出嫁，是顆無價之寶珠；出了嫁...卻沒有光彩寶色，是顆死珠了；再老了...竟是<strong>魚眼睛</strong>了。」其原因正是因為婦女需操持家務，越老越把「錢」看得真切。
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Section 2 -->
+                    <article id="section-2" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-shanghai-gold opacity-50">02</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">悲歡的日常生活與別針</h2>
+                        </div>
+
+                        <div class="space-y-6 text-ink-dark leading-relaxed">
+                            <p>陳思珍的「謊言」並非為自己，而是「說謊說得偉大，全是為了人家」（為丈夫顧全大局）。但她並非沒有意識到生活的苦悶。劇中她曾感嘆，自己以前愛聽音樂，現在只希望能有個「無線電」聽唱片就很滿足了，展現了她的「克己」。</p>
+
+                            <h3 class="text-xl font-bold font-serif text-shanghai-red mt-8 mb-4 border-b pb-2">「別針」：承諾與博弈的載體</h3>
+                            
+                            <div class="flex flex-col md:flex-row gap-6 items-start">
+                                <div class="md:w-1/2">
+                                    <p class="mb-2">陳思珍對別針的渴望，反映了她<strong>沒有經濟能力與家中經濟掌控權</strong>（連保險箱鑰匙都沒有）。當丈夫承諾「等我有了錢，我就買了送給你」時，別針便成為了對未來美好承諾的象徵。</p>
+                                </div>
+                                <div class="md:w-1/2 bg-paper-dark p-5 rounded-lg text-sm shadow-inner">
+                                    <p class="italic text-ink-light mb-2">「因為女人的報恩只有一種：預先的報恩。」—— 張愛玲〈談女人〉</p>
+                                </div>
+                            </div>
+
+                            <p class="mt-4">然而，唐志遠拿到錢買了別針後，卻轉手送給了外遇的交際花施咪咪，並對思珍撒謊。當思珍發現真相，這成為她決定離婚的關鍵。但最終，唐志遠向施咪咪要回別針並因此受傷，思珍心生憐憫放棄離婚。張愛玲點評：<strong>「她最後得到了快樂的結局也並不怎麼快樂...他們的歡樂裡面永遠夾雜著一絲辛酸。」</strong>這就是「哀樂中年」的真諦。</p>
+                        </div>
+                    </article>
+
+                    <!-- Section 3 -->
+                    <article id="section-3" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-shanghai-gold opacity-50">03</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">平凡、瑣碎與非時代典範</h2>
+                        </div>
+
+                        <div class="space-y-6 text-ink-dark leading-relaxed">
+                            <p>五四時期以來，受西方思潮影響，女性出走成為時代典範（如易卜生《玩偶之家》的<strong>娜拉</strong>，或丁玲筆下的角色）。陳思珍和娜拉一樣，都曾為丈夫說謊、最後謊言被拆穿引發衝突，但她卻沒有選擇出走。學者指出，陳思珍「太過以男人為中心，不夠獨立」。</p>
+
+                            <div class="bg-gray-800 text-white p-6 rounded-lg my-6 flex gap-4 items-start shadow-md">
+                                <div class="text-shanghai-gold">
+                                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-shanghai-gold mb-2 text-lg">魯迅的清醒警告：〈娜拉走後怎樣〉</h4>
+                                    <p class="text-sm text-gray-300">魯迅曾指出：「倘有一百個娜拉出走，便連同情也減少...斷不如自己握著經濟權之為可靠。」這解釋了陳思珍的困境。身為沒有經濟實權的女性，出走談何容易？</p>
+                                </div>
+                            </div>
+
+                            <p>張愛玲在〈封鎖〉中寫道：<strong>「世上的好人比真人多。」</strong>她不讚揚也不苛責陳思珍，只是將這類注定被忘懷的「好人」顯影，藉此對傳統價值與父權社會提出深沉的詰問。</p>
+                        </div>
+                    </article>
+
+                    <!-- Section 4 (Characters) -->
+                    <article id="section-4" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border-t-4 border-shanghai-red">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-shanghai-red opacity-50">04</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">平凡眾生相：劇中主要角色解析</h2>
+                        </div>
+                        <p class="text-ink-dark mb-8 leading-relaxed">
+                            在張愛玲編劇的《太太萬歲》中，角色多為生活中平凡且不被重視的「普通人」。張愛玲透過這些角色的互動，勾勒出當時上海中產家庭的真切生活質地。
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Character 1 -->
+                            <div class="character-card bg-paper-bg border border-gray-200 rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-shanghai-red text-white flex items-center justify-center font-serif font-bold text-lg">陳</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-ink-dark">陳思珍</h3>
+                                        <span class="text-xs font-medium text-shanghai-red bg-shanghai-red/10 px-2 py-1 rounded">盡責卻迷失自我的「普通太太」</span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>跨越階段：</strong>從少婦直接跳入操勞家務的「中年人」狀態。</li>
+                                    <li><strong>偉大的謊言與克己：</strong>為顧全大局不斷說謊，在自我磨損中尋找家庭價值。</li>
+                                    <li><strong>兩難抉擇：</strong>無經濟獨立能力，因瞬間的情感安慰放棄離婚。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Character 2 -->
+                            <div class="character-card bg-paper-bg border border-gray-200 rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-ink-dark text-white flex items-center justify-center font-serif font-bold text-lg">唐</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-ink-dark">唐志遠</h3>
+                                        <span class="text-xs font-medium text-ink-dark bg-ink-dark/10 px-2 py-1 rounded">軟弱且依附情感的丈夫</span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>自私的謊言：</strong>謊言多為掩飾外遇與私利。</li>
+                                    <li><strong>承諾虛實：</strong>將別針給了情婦，劇末討回受傷，展現補償性責任感。</li>
+                                    <li><strong>平庸的困境：</strong>生意失敗、易受誘惑，甚至怪罪妻子。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Character 3 -->
+                            <div class="character-card bg-paper-bg border border-gray-200 rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-gray-500 text-white flex items-center justify-center font-serif font-bold text-lg">母</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-ink-dark">唐母</h3>
+                                        <span class="text-xs font-medium text-gray-600 bg-gray-200 px-2 py-1 rounded">完全沾染俗氣的「老年人」</span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>自視甚高：</strong>對待傭人苛刻（諷「賤骨頭」），對金錢算計。</li>
+                                    <li><strong>權威維護：</strong>看重自己在家庭中的地位，逼迫思珍不斷說謊平息風波。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Character 4 -->
+                            <div class="character-card bg-paper-bg border border-gray-200 rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-pink-600 text-white flex items-center justify-center font-serif font-bold text-lg">琴</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-ink-dark">唐志琴</h3>
+                                        <span class="text-xs font-medium text-pink-600 bg-pink-100 px-2 py-1 rounded">步入婚姻循環前的「少女」</span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>對照組：</strong>尚未被婚姻俗事洗禮，憧憬自由戀愛的女學生。</li>
+                                    <li><strong>委屈開端：</strong>決定「秘密結婚」時，開始面臨妥協。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Character 5 -->
+                            <div class="character-card bg-paper-bg border border-gray-200 rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-purple-600 text-white flex items-center justify-center font-serif font-bold text-lg">施</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-ink-dark">施咪咪</h3>
+                                        <span class="text-xs font-medium text-purple-600 bg-purple-100 px-2 py-1 rounded">現實、勢利的交際花</span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>外部干擾：</strong>評價別針「不值幾個錢」，與陳思珍形成強烈對比。</li>
+                                    <li><strong>生存手段：</strong>為生活四處行騙，反映女性對經濟安全感的渴求。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Character 6 -->
+                            <div class="character-card bg-paper-bg border border-gray-200 rounded-xl p-6">
+                                <div class="flex items-center gap-3 mb-4">
+                                    <div class="w-10 h-10 rounded-full bg-orange-600 text-white flex items-center justify-center font-serif font-bold text-lg">張</div>
+                                    <div>
+                                        <h3 class="font-bold text-lg text-ink-dark">張媽</h3>
+                                        <span class="text-xs font-medium text-orange-600 bg-orange-100 px-2 py-1 rounded">勞碌且現實的縮影</span>
+                                    </div>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>底層辛酸：</strong>為養活家庭幫傭，忍受唐母冷言冷語。</li>
+                                    <li><strong>經濟驅動：</strong>對錢斤斤計較的背後，源於沉重的家庭責任。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Section 5 (Why she stayed) -->
+                    <article id="section-5" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border-t-4 border-shanghai-gold">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-shanghai-gold opacity-50">05</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">為何留下？陳思珍的最終抉擇</h2>
+                        </div>
+                        <p class="text-ink-dark mb-8 leading-relaxed">
+                            為什麼陳思珍最終選擇維持失敗婚姻而非像娜拉般出走？主要可以歸納為以下幾個核心原因：
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Reason 1 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200 hover:border-shanghai-gold transition-colors">
+                                <div class="flex items-center gap-3 mb-3 border-b border-gray-200 pb-3">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-shanghai-red text-white font-bold">1</span>
+                                    <h3 class="font-bold text-lg text-ink-dark">經濟獨立能力的匱乏</h3>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>缺乏掌控權：</strong>劇中透過「鑰匙」意象揭示她無經濟大權。</li>
+                                    <li><strong>婚姻作為生存保險：</strong>如魯迅所言，無經濟權的出走終將失敗。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Reason 2 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200 hover:border-shanghai-gold transition-colors">
+                                <div class="flex items-center gap-3 mb-3 border-b border-gray-200 pb-3">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-shanghai-red text-white font-bold">2</span>
+                                    <h3 class="font-bold text-lg text-ink-dark">長期「克己」與傳統束縛</h3>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>自動的克己行為：</strong>習慣以謊言周旋婆家與娘家，換取表面平和。</li>
+                                    <li><strong>以男人為中心：</strong>思考模式高度依附，缺乏足夠獨立意識。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Reason 3 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200 hover:border-shanghai-gold transition-colors">
+                                <div class="flex items-center gap-3 mb-3 border-b border-gray-200 pb-3">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-shanghai-red text-white font-bold">3</span>
+                                    <h3 class="font-bold text-lg text-ink-dark">剎那間的「快樂與滿足」</h3>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>別針的象徵意義：</strong>唐志遠為取回別針受傷，讓她心生憐憫放棄離婚。</li>
+                                    <li><strong>哀樂中年心理：</strong>歡樂裡永遠夾雜辛酸，悲哀中也不是完全沒安慰。</li>
+                                </ul>
+                            </div>
+
+                            <!-- Reason 4 -->
+                            <div class="bg-paper-bg p-6 rounded-xl border border-gray-200 hover:border-shanghai-gold transition-colors">
+                                <div class="flex items-center gap-3 mb-3 border-b border-gray-200 pb-3">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-shanghai-red text-white font-bold">4</span>
+                                    <h3 class="font-bold text-lg text-ink-dark">「普通人」的定位</h3>
+                                </div>
+                                <ul class="space-y-2 text-sm text-ink-dark list-disc pl-4">
+                                    <li><strong>現實生活的瑣碎：</strong>多數女性並非英雄，往往選擇維持現狀而非突破。</li>
+                                    <li><strong>無法逃脫的循環：</strong>即便團圓，也注定繼續在謊言與克己中生活。</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Section 6 (Synthesis) -->
+                    <article id="section-6" class="scroll-mt-28 bg-white p-8 rounded-2xl shadow-sm border-t-4 border-ink-dark">
+                        <div class="flex items-center gap-4 mb-6">
+                            <span class="text-5xl font-serif text-ink-dark opacity-30">06</span>
+                            <h2 class="text-3xl font-serif font-bold text-ink-dark">反思總結：女性婚姻的哀樂</h2>
+                        </div>
+                        <p class="text-ink-dark mb-8 leading-relaxed">
+                            張愛玲透過《太太萬歲》對女性在婚姻中的「哀樂」進行了深刻反思。揭示了婚姻如何成為女性氣質衰老的催化劑，以及在現實壓力下女性對於「出走」或「維持現狀」的艱難抉擇。
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex gap-4 items-start">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 text-ink-dark flex items-center justify-center font-bold font-serif shadow-sm">一</div>
+                                <div class="bg-paper-bg p-5 rounded-lg border border-gray-100 w-full hover:border-shanghai-gold transition-colors">
+                                    <h3 class="font-bold text-lg text-ink-dark mb-2">氣質的演變：從少女直接跳至中年人</h3>
+                                    <p class="text-sm text-ink-light">跳過浪漫少婦階段，因終日操心家庭和諧、為丈夫創業奔波，迅速沾染中年人的氣質與俗氣。</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 text-ink-dark flex items-center justify-center font-bold font-serif shadow-sm">二</div>
+                                <div class="bg-paper-bg p-5 rounded-lg border border-gray-100 w-full hover:border-shanghai-gold transition-colors">
+                                    <h3 class="font-bold text-lg text-ink-dark mb-2">謊言的悲哀：為了和諧而「自動地克己」</h3>
+                                    <p class="text-sm text-ink-light">謊言成了顧全大局的工具，這種循環導致個人主體性的喪失，陷入「哀樂中年」的窘境。</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 text-ink-dark flex items-center justify-center font-bold font-serif shadow-sm">三</div>
+                                <div class="bg-paper-bg p-5 rounded-lg border border-gray-100 w-full hover:border-shanghai-gold transition-colors">
+                                    <h3 class="font-bold text-lg text-ink-dark mb-2">價值的落差：以「別針」象徵的情感與經濟</h3>
+                                    <p class="text-sm text-ink-light">別針代表對未來的承諾。丈夫的背叛不僅是情感打擊，更凸顯無經濟能力女性在婚姻保障上的脆弱。</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 items-start">
+                                <div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-100 text-ink-dark flex items-center justify-center font-bold font-serif shadow-sm">四</div>
+                                <div class="bg-paper-bg p-5 rounded-lg border border-gray-100 w-full hover:border-shanghai-gold transition-colors">
+                                    <h3 class="font-bold text-lg text-ink-dark mb-2">結局的反思：不怎麼快樂的「大團圓」</h3>
+                                    <p class="text-sm text-ink-light">放棄出走，選擇回歸「千瘡百孔」的婚姻。張愛玲刻意描寫這些非時代典範的「普通太太」，提醒大眾她們才是真實生活中受壓力折磨的大多數。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-5 bg-shanghai-red/5 border border-shanghai-red/20 rounded-xl flex gap-4">
+                            <svg class="w-8 h-8 text-shanghai-red flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                            <p class="text-sm font-medium text-ink-dark leading-relaxed">
+                                張愛玲這種 <strong class="text-shanghai-red">「悲歡交織」的現實主義書寫</strong>，是對當時父權體制與傳統婚姻價值最深刻的提醒與反思。
+                            </p>
+                        </div>
+                    </article>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- 模組三：互動測驗 (Quiz) -->
+        <section id="quiz" class="tab-content max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100">
+                <div class="bg-ink-dark p-10 text-white text-center relative overflow-hidden">
+                    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at center, #ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold tracking-widest relative z-10">知識檢測</h2>
+                    <p class="text-white/80 text-sm mt-3 font-light relative z-10">基於原著論文內容，共 7 題，檢視您的研讀成果</p>
+                </div>
+                
+                <div class="p-6 md:p-10" id="quiz-container">
+                    <form id="quiz-form" onsubmit="submitQuiz(event)">
+                        
+                        <!-- Q1 -->
+                        <div class="mb-10">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q1.</span>根據張愛玲的觀察，中國女人結婚後通常會「跳過」哪個階段，直接具有了「中年人」的氣質？</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q1" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">A</span> <span class="font-medium text-ink-dark">少女</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q1" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">B</span> <span class="font-medium text-ink-dark">少婦</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q1" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">C</span> <span class="font-medium text-ink-dark">老年人</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 B。張愛玲寫道：「中國女人向來是一結婚立刻由少女變為中年人，跳掉了少婦這一階段。」
+                            </div>
+                        </div>
+
+                        <!-- Q2 -->
+                        <div class="mb-10 border-t border-gray-100 pt-8">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q2.</span>在劇中，陳思珍與丈夫唐志遠都曾說過「謊言」，根據論文分析，兩人的謊言本質上有何不同？</h3>
+                            <div class="space-y-3">
+                                <label class="quiz-option block border rounded-xl p-4 cursor-pointer">
+                                    <input type="radio" name="q2" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="font-medium text-ink-dark flex items-center"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 shrink-0 font-bold text-sm">A</span> 陳思珍是為了顧全大局的「偉大謊言」，唐志遠是為了掩飾外遇的「自私謊言」。</span>
+                                </label>
+                                <label class="quiz-option block border rounded-xl p-4 cursor-pointer">
+                                    <input type="radio" name="q2" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="font-medium text-ink-dark flex items-center"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 shrink-0 font-bold text-sm">B</span> 兩人都是為了維持家庭經濟而對彼此說謊。</span>
+                                </label>
+                                <label class="quiz-option block border rounded-xl p-4 cursor-pointer">
+                                    <input type="radio" name="q2" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="font-medium text-ink-dark flex items-center"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 shrink-0 font-bold text-sm">C</span> 陳思珍是為了騙取婆婆財產，唐志遠是為了保護妹妹。</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 A。陳思珍的謊言帶有「克己」成分，是為了家庭和諧；唐志遠的謊言則是父權性格中推卸責任與掩飾私利的表現。
+                            </div>
+                        </div>
+
+                        <!-- Q3 -->
+                        <div class="mb-10 border-t border-gray-100 pt-8">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q3.</span>劇中哪一個「物件」象徵了唐志遠的承諾，反映了陳思珍缺乏經濟權的苦悶，且最後被贈與了交際花施咪咪？</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q3" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">A</span> <span class="font-medium text-ink-dark">無線電收音機</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q3" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">B</span> <span class="font-medium text-ink-dark">保險箱鑰匙</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q3" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">C</span> <span class="font-medium text-ink-dark">別針</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 C。「別針」是貫串全劇的重要物件，承載了男方的承諾與女方的經濟依賴。
+                            </div>
+                        </div>
+
+                        <!-- Q4 -->
+                        <div class="mb-10 border-t border-gray-100 pt-8">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q4.</span>哪一個角色被描述為「完全沾染俗氣的『老年人』典型」，且對待傭人苛刻、斤斤計較？</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q4" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">A</span> <span class="font-medium text-ink-dark">唐母</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q4" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">B</span> <span class="font-medium text-ink-dark">張媽</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q4" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">C</span> <span class="font-medium text-ink-dark">施咪咪</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 A。唐母是陳思珍必須應付的傳統權威，她罵張媽是「賤骨頭」，體現了完全沾染俗氣後的老年人形象。
+                            </div>
+                        </div>
+
+                        <!-- Q5 -->
+                        <div class="mb-10 border-t border-gray-100 pt-8">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q5.</span>張愛玲在〈封鎖〉中寫過「世上的 ___ 比真人多」，這呼應了陳思珍為了顧全大局而說謊、未能追求自我的「普通人」特質。</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q5" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">A</span> <span class="font-medium text-ink-dark">好人</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q5" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">B</span> <span class="font-medium text-ink-dark">俗人</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q5" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">C</span> <span class="font-medium text-ink-dark">女人</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 A。張愛玲認為世上願意突破桎梏出走的「真人」甚少，多數是像陳思珍這樣循規蹈矩、委屈自己的「好人」。
+                            </div>
+                        </div>
+
+                        <!-- Q6 -->
+                        <div class="mb-10 border-t border-gray-100 pt-8">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q6.</span>五四時期以來，受西方文學影響的「時代典範」女性形象通常會選擇覺醒並「出走」。這主要對應到哪一部作品的角色？</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q6" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">A</span> <span class="font-medium text-ink-dark">易卜生《娜拉》</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q6" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">B</span> <span class="font-medium text-ink-dark">曹雪芹《紅樓夢》</span>
+                                </label>
+                                <label class="quiz-option border rounded-xl p-4 cursor-pointer flex items-center">
+                                    <input type="radio" name="q6" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 font-bold text-sm">C</span> <span class="font-medium text-ink-dark">韓邦慶《海上花》</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 A。胡適、魯迅引譯的《娜拉》（玩偶之家）代表了當時標榜脫離家庭出走的女性典範。
+                            </div>
+                        </div>
+
+                        <!-- Q7 -->
+                        <div class="mb-10 border-t border-gray-100 pt-8">
+                            <h3 class="text-lg font-bold text-ink-dark mb-4"><span class="text-shanghai-red mr-2">Q7.</span>為何陳思珍最終放棄離婚？（複選概念題，請選出最符合論文總結的選項）</h3>
+                            <div class="space-y-3">
+                                <label class="quiz-option block border rounded-xl p-4 cursor-pointer">
+                                    <input type="radio" name="q7" value="A" class="hidden" onchange="selectOption(this)">
+                                    <span class="font-medium text-ink-dark flex items-center"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 shrink-0 font-bold text-sm">A</span> 因為她掌握了經濟實權，決定原諒丈夫。</span>
+                                </label>
+                                <label class="quiz-option block border rounded-xl p-4 cursor-pointer">
+                                    <input type="radio" name="q7" value="B" class="hidden" onchange="selectOption(this)">
+                                    <span class="font-medium text-ink-dark flex items-center"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 shrink-0 font-bold text-sm">B</span> 擺脫了婚姻的束縛，終於迎來真正快樂的中年。</span>
+                                </label>
+                                <label class="quiz-option block border rounded-xl p-4 cursor-pointer">
+                                    <input type="radio" name="q7" value="C" class="hidden" onchange="selectOption(this)">
+                                    <span class="font-medium text-ink-dark flex items-center"><span class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 flex items-center justify-center mr-3 shrink-0 font-bold text-sm">C</span> 因現實經濟壓力、傳統女性責任感，以及對情感溫暖的瞬間留戀共同作用。</span>
+                                </label>
+                            </div>
+                            <div class="explanation hidden mt-3 p-4 bg-paper-dark border-l-4 border-shanghai-red text-sm text-ink-dark rounded-r-lg shadow-inner">
+                                <strong>解析：</strong>正解為 C。這些現實原因讓她無法成為出走的典範，只能在「哀樂中年」中繼續妥協。
+                            </div>
+                        </div>
+
+                        <div id="quiz-result" class="hidden text-center p-8 border-t-4 border-shanghai-gold bg-paper-bg rounded-xl mb-8 shadow-inner transition-all">
+                            <p class="text-4xl font-bold font-serif mb-4 text-ink-dark" id="score-display"></p>
+                            <div class="h-1 w-24 bg-shanghai-red mx-auto mb-4 rounded"></div>
+                            <p class="text-ink-dark text-lg font-medium" id="score-message"></p>
+                        </div>
+
+                        <div class="text-center pt-6 border-t border-gray-100">
+                            <button type="submit" id="submit-btn" class="px-10 py-4 bg-shanghai-red text-white font-bold text-lg rounded-xl shadow-lg hover:bg-shanghai-red/90 hover:-translate-y-1 transition duration-300 w-full sm:w-auto">送出答案看解析</button>
+                            <button type="button" id="retry-btn" onclick="resetQuiz()" class="hidden px-10 py-4 bg-white border-2 border-ink-dark text-ink-dark font-bold text-lg rounded-xl shadow-sm hover:bg-gray-50 transition duration-300 w-full sm:w-auto mt-4 sm:mt-0">重新測驗</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模組四：延伸反思 (Reflection with LocalStorage & Word Export) -->
+        <section id="reflection" class="tab-content max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden p-8 md:p-12 border-t-8 border-ink-dark relative">
+                
+                <div class="flex flex-col md:flex-row justify-between items-center mb-10 pb-8 border-b border-gray-100">
+                    <div class="text-center md:text-left mb-4 md:mb-0">
+                        <h2 class="text-4xl font-serif font-bold text-ink-dark mb-2">延伸思考與討論</h2>
+                        <p class="text-ink-light flex items-center gap-2 justify-center md:justify-start">
+                            <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            您輸入的內容會自動暫存於瀏覽器中
+                        </p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="clearStorage()" class="px-4 py-2 border border-gray-300 text-gray-500 rounded-lg hover:bg-gray-50 hover:text-red-500 transition-colors text-sm font-medium flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            清除筆記
+                        </button>
+                        <button onclick="exportToWord()" class="px-5 py-2 bg-ink-dark text-white rounded-lg hover:bg-shanghai-red transition-colors text-sm font-bold flex items-center gap-2 shadow-md">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            匯出 Word 檔
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="space-y-10">
+                    <!-- Reflection 1 -->
+                    <div class="flex flex-col md:flex-row gap-6">
+                        <div class="md:w-1/2">
+                            <h3 class="font-bold text-xl text-ink-dark mb-3 font-serif flex items-center gap-2">
+                                <span class="text-shanghai-gold font-sans text-2xl">01.</span> 關於「哀樂中年」與現代女性
+                            </h3>
+                            <p class="text-ink-dark leading-relaxed text-sm">
+                                論文提到陳思珍最後得到團圓，但其實「並不怎麼快樂」。距離1947年已過大半個世紀，現代女性在面臨事業與家庭平衡時，是否仍會陷入這種「自動克己」顧全大局，進而落入「哀樂中年」的循環？我們該如何打破這種處境？
+                            </p>
+                        </div>
+                        <div class="md:w-1/2">
+                            <textarea id="reflection-1" class="w-full h-full min-h-[120px] p-4 bg-paper-bg border border-gray-200 rounded-lg focus:ring-2 focus:ring-shanghai-gold focus:outline-none resize-none text-sm text-ink-dark" placeholder="在此輸入您的反思筆記..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Reflection 2 -->
+                    <div class="flex flex-col md:flex-row gap-6 border-t border-gray-100 pt-10">
+                        <div class="md:w-1/2">
+                            <h3 class="font-bold text-xl text-ink-dark mb-3 font-serif flex items-center gap-2">
+                                <span class="text-shanghai-gold font-sans text-2xl">02.</span> 「好人」與「真人」的經濟期許
+                            </h3>
+                            <p class="text-ink-dark leading-relaxed text-sm">
+                                張愛玲曾說「世上的好人比真人多」。陳思珍作為「好人」失去了自我，而娜拉被視為追求自我的「真人」。魯迅曾尖銳指出，出走的娜拉如果沒有經濟權，最終只會招致厭惡。傳統父權社會的經濟結構是如何將女性逼迫成只懂犧牲的「好人」？
+                            </p>
+                        </div>
+                        <div class="md:w-1/2">
+                            <textarea id="reflection-2" class="w-full h-full min-h-[120px] p-4 bg-paper-bg border border-gray-200 rounded-lg focus:ring-2 focus:ring-shanghai-gold focus:outline-none resize-none text-sm text-ink-dark" placeholder="在此輸入您的反思筆記..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Reflection 3 -->
+                    <div class="flex flex-col md:flex-row gap-6 border-t border-gray-100 pt-10">
+                        <div class="md:w-1/2">
+                            <h3 class="font-bold text-xl text-ink-dark mb-3 font-serif flex items-center gap-2">
+                                <span class="text-shanghai-gold font-sans text-2xl">03.</span> 紀錄「普通人」的文學價值
+                            </h3>
+                            <p class="text-ink-dark leading-relaxed text-sm">
+                                相較於歌頌英雄、革命者或《列女傳》上的典範人物，張愛玲選擇書寫這些「注定被遺忘」的普通人。你認為這種對「瑣碎、平凡」日常的細膩描寫，對於我們理解一個時代的文化底蘊與性別壓迫，有什麼獨特價值？
+                            </p>
+                        </div>
+                        <div class="md:w-1/2">
+                            <textarea id="reflection-3" class="w-full h-full min-h-[120px] p-4 bg-paper-bg border border-gray-200 rounded-lg focus:ring-2 focus:ring-shanghai-gold focus:outline-none resize-none text-sm text-ink-dark" placeholder="在此輸入您的反思筆記..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer 頁尾 -->
+    <footer class="bg-ink-dark text-white py-12 text-center text-sm mt-auto border-t-[6px] border-shanghai-gold relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5" style="background-image: repeating-linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000), repeating-linear-gradient(45deg, #000 25%, #ffffff 25%, #ffffff 75%, #000 75%, #000); background-position: 0 0, 10px 10px; background-size: 20px 20px;"></div>
+        <div class="max-w-5xl mx-auto px-4 opacity-90 relative z-10">
+            <h2 class="font-serif text-2xl mb-3 tracking-widest text-shanghai-gold">陳思珍的哀樂中年</h2>
+            <p class="mb-1 text-base">張愛玲《太太萬歲》中的女性與婚姻反思</p>
+            <p class="text-white/60">原著論文作者：周緯宸 ｜ 輔大中研所學刊 第四十七期 (2024)</p>
+            <div class="w-16 h-px bg-white/20 mx-auto my-6"></div>
+            <p class="text-xs tracking-wider text-white/50 uppercase">Interactive Academic Reader</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification 提示框 -->
+    <div id="toast">設定成功</div>
+
+    <!-- JavaScript 邏輯區塊 -->
+    <script>
+        // --- 1. 頁籤切換邏輯 (修復了之前 null 的錯誤) ---
+        function switchTab(tabId) {
+            // 隱藏所有內容
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            // 恢復所有按鈕為非選中狀態
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-shanghai-red', 'text-shanghai-red');
+                btn.classList.add('border-transparent', 'text-gray-500');
+            });
+
+            // 顯示目標內容
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+
+            // 更新目標按鈕樣式
+            const targetBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+            if (targetBtn) {
+                targetBtn.classList.remove('border-transparent', 'text-gray-500');
+                targetBtn.classList.add('border-shanghai-red', 'text-shanghai-red');
+            }
+            
+            // 滾動回頂部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 側邊目錄監聽邏輯
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        document.querySelectorAll('#toc-nav a').forEach(link => {
+                            link.classList.remove('text-shanghai-red', 'font-bold');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.add('text-shanghai-red', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, { rootMargin: '-100px 0px -60% 0px' });
+
+            document.querySelectorAll('article[id^="section-"]').forEach(section => {
+                observer.observe(section);
+            });
+            
+            // 初始化 Local Storage
+            initReflectionStorage();
+        });
+
+        // --- 2. 測驗邏輯 ---
+        const correctAnswers = { q1: 'B', q2: 'A', q3: 'C', q4: 'A', q5: 'A', q6: 'A', q7: 'C' };
+
+        function selectOption(input) {
+            const container = input.closest('.mb-10');
+            const allOptions = container.querySelectorAll('.quiz-option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            input.closest('.quiz-option').classList.add('selected');
+        }
+
+        function submitQuiz(event) {
+            event.preventDefault();
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            const form = event.target;
+            
+            let allAnswered = true;
+            for (const qName of Object.keys(correctAnswers)) {
+                if (!form.querySelector(`input[name="${qName}"]:checked`)) {
+                    allAnswered = false; break;
+                }
+            }
+
+            if (!allAnswered) {
+                alert("請回答完所有問題後再送出批改喔！"); return;
+            }
+
+            for (const [qName, correctValue] of Object.entries(correctAnswers)) {
+                const selected = form.querySelector(`input[name="${qName}"]:checked`);
+                const container = form.querySelector(`input[name="${qName}"]`).closest('.mb-10');
+                const explanation = container.querySelector('.explanation');
+                const options = container.querySelectorAll('.quiz-option');
+
+                container.querySelectorAll('input').forEach(inp => inp.disabled = true);
+
+                if (selected) {
+                    options.forEach(opt => {
+                        const inp = opt.querySelector('input');
+                        if (inp.value === correctValue) {
+                            opt.classList.add('correct');
+                        } else if (inp.checked && inp.value !== correctValue) {
+                            opt.classList.add('incorrect');
+                        }
+                    });
+                    if (selected.value === correctValue) score++;
+                }
+                explanation.classList.remove('hidden');
+                explanation.classList.add('block');
+            }
+
+            const resultDiv = document.getElementById('quiz-result');
+            const scoreDisplay = document.getElementById('score-display');
+            const scoreMessage = document.getElementById('score-message');
+            
+            resultDiv.classList.remove('hidden');
+            scoreDisplay.textContent = `得分：${score} / ${totalQuestions}`;
+            
+            if (score === totalQuestions) {
+                scoreMessage.textContent = "太完美了！您精準掌握了論文的所有核心人物與觀點。";
+                resultDiv.classList.add('border-green-500');
+                resultDiv.classList.remove('border-shanghai-gold');
+            } else if (score >= 5) {
+                scoreMessage.textContent = "表現極佳！您掌握了多數觀點，可以看看解析補足細節。";
+            } else {
+                scoreMessage.textContent = "建議可以再回到「深度研讀」細細品味張愛玲的人物解析喔！";
+                resultDiv.classList.add('border-shanghai-red');
+                resultDiv.classList.remove('border-shanghai-gold');
+            }
+
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('retry-btn').classList.remove('hidden');
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetQuiz() {
+            const form = document.getElementById('quiz-form');
+            form.reset();
+            document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected', 'correct', 'incorrect'));
+            document.querySelectorAll('input[type="radio"]').forEach(inp => inp.disabled = false);
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.classList.add('hidden'); exp.classList.remove('block');
+            });
+            const resultDiv = document.getElementById('quiz-result');
+            resultDiv.classList.add('hidden');
+            resultDiv.classList.remove('border-green-500', 'border-shanghai-red');
+            resultDiv.classList.add('border-shanghai-gold');
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('retry-btn').classList.add('hidden');
+            document.getElementById('quiz-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // --- 3. 儲存與匯出邏輯 ---
+        const textareaIds = ['reflection-1', 'reflection-2', 'reflection-3'];
+
+        function initReflectionStorage() {
+            textareaIds.forEach(id => {
+                const el = document.getElementById(id);
+                const savedValue = localStorage.getItem(id);
+                if (savedValue) {
+                    el.value = savedValue;
+                }
+                el.addEventListener('input', () => {
+                    localStorage.setItem(id, el.value);
+                });
+            });
+        }
+
+        function clearStorage() {
+            if(confirm('確定要清除所有反思筆記嗎？此操作無法復原。')) {
+                textareaIds.forEach(id => {
+                    document.getElementById(id).value = '';
+                    localStorage.removeItem(id);
+                });
+                showToast('📝 筆記已全數清除');
+            }
+        }
+
+        function exportToWord() {
+            const getHtmlText = (id) => {
+                const val = document.getElementById(id).value.trim();
+                return val ? val.replace(/\n/g, '<br>') : '<span style="color:gray;">（無作答）</span>';
+            };
+
+            const ans1 = getHtmlText('reflection-1');
+            const ans2 = getHtmlText('reflection-2');
+            const ans3 = getHtmlText('reflection-3');
+
+            const content = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head>
+                    <meta charset='utf-8'>
+                    <title>陳思珍的哀樂中年 - 延伸反思筆記</title>
+                </head>
+                <body style="font-family: '微軟正黑體', 'Microsoft JhengHei', sans-serif; line-height: 1.6; color: #333;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <h1 style="color: #8b2635; margin-bottom: 5px;">張愛玲《太太萬歲》文獻研讀：延伸反思筆記</h1>
+                        <p style="color: #666; font-size: 14px;">產出時間：${new Date().toLocaleString()}</p>
+                    </div>
+                    <hr style="border: 1px solid #eee; margin-bottom: 30px;">
+                    
+                    <h2 style="color: #2c3e50; border-bottom: 2px solid #d4af37; padding-bottom: 5px;">Q1. 關於「哀樂中年」與現代女性</h2>
+                    <p><strong>我的反思筆記：</strong></p>
+                    <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b2635; margin-bottom: 30px;">
+                        ${ans1}
+                    </div>
+
+                    <h2 style="color: #2c3e50; border-bottom: 2px solid #d4af37; padding-bottom: 5px;">Q2. 「好人」與「真人」的經濟期許</h2>
+                    <p><strong>我的反思筆記：</strong></p>
+                    <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b2635; margin-bottom: 30px;">
+                        ${ans2}
+                    </div>
+
+                    <h2 style="color: #2c3e50; border-bottom: 2px solid #d4af37; padding-bottom: 5px;">Q3. 紀錄「普通人」的文學價值</h2>
+                    <p><strong>我的反思筆記：</strong></p>
+                    <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #8b2635; margin-bottom: 30px;">
+                        ${ans3}
+                    </div>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+            const filename = '張愛玲_太太萬歲_反思筆記.doc';
+            const downloadLink = document.createElement("a");
+            document.body.appendChild(downloadLink);
+            
+            if (navigator.msSaveOrOpenBlob) {
+                navigator.msSaveOrOpenBlob(blob, filename);
+            } else {
+                downloadLink.href = URL.createObjectURL(blob);
+                downloadLink.download = filename;
+                downloadLink.click();
+            }
+            document.body.removeChild(downloadLink);
+            showToast('📄 Word 檔案下載中...');
+        }
+
+        // Toast
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            toast.textContent = message;
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
